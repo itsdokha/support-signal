@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.joblib
+*.log
+.DS_Store
+Finalnyi_proekt_(2)_(2).docx
+.gitdata/

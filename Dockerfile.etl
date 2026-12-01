@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements-etl.txt .
+RUN pip install --no-cache-dir -r requirements-etl.txt
+COPY etl ./etl
+ENV PYTHONPATH=/app PYTHONUNBUFFERED=1 DAGSTER_HOME=/opt/dagster/home
+RUN mkdir -p /opt/dagster/home
+CMD ["dagster", "dev", "-f", "etl/jobs.py", "-h", "0.0.0.0", "-p", "3000"]

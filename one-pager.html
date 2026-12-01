@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Support Signal — обзор сервиса</title>
+<style>
+@page { size: A4; margin: 15mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #152539; margin: 0; font-size: 13px; line-height: 1.4; }
+h1 { color: #0c466b; font-size: 32px; margin: 0 0 8px; }
+h2 { color: #0c466b; font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 9px; }
+.lead { font-size: 17px; color: #314b61; margin-bottom: 22px; }
+.box { background: #edf5f9; border-radius: 9px; padding: 14px 16px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.flow { border: 1px solid #b8d2df; border-radius: 9px; padding: 13px; margin: 15px 0; text-align: center; font-weight: bold; }
+.small { color: #506478; font-size: 11px; }
+ul { margin: 5px 0 0; padding-left: 18px; }
+li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<h1>Support Signal</h1>
+<p class="lead">Автоматическая сортировка обращений поддержки по теме и срочности</p>
+<div class="box">
+<h2>Бизнес-задача</h2>
+<p>Поток обращений растет, а критичные случаи могут затеряться среди обычных вопросов. Сервис помечает срочные сообщения и помогает оператору быстрее выбрать очередь обработки. Руководитель видит распределение обращений и нагрузку команды.</p>
+</div>
+<div class="grid">
+<div class="box">
+<h2>Данные и модель</h2>
+<ul>
+<li>64 новых размеченных русскоязычных примера для демонстрации</li>
+<li>Темы: доступ, платежи, доставка, продукт</li>
+<li>Срочность: высокая или обычная</li>
+<li>TF-IDF символьных n-грамм и логистическая регрессия</li>
+</ul>
+</div>
+<div class="box">
+<h2>Работа сервиса</h2>
+<ul>
+<li>Веб-форма и OpenAPI для подачи обращения</li>
+<li>Асинхронный инференс через RabbitMQ</li>
+<li>История и фильтры в Streamlit</li>
+<li>Дневные витрины Dagster, метрики Grafana</li>
+</ul>
+</div>
+</div>
+<div class="flow">Streamlit · FastAPI · RabbitMQ · ML worker · PostgreSQL · Dagster · Grafana</div>
+<div class="box">
+<h2>Воспроизводимость</h2>
+<p>Все сервисы поднимаются из публичного репозитория одной командой <code>docker-compose up</code>. Модель обучается из включенного в репозиторий CSV при первом инференсе; повторное обучение обновляет ее без остановки worker.</p>
+</div>
+<p class="small">Демонстрационные данные иллюстрируют работу системы. Качество модели и пропускная способность не заявляются без испытаний на реальных обращениях и в целевой инфраструктуре.</p>
+</body>
+</html>

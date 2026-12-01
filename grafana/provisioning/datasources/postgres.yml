@@ -1,0 +1,17 @@
+apiVersion: 1
+datasources:
+  - name: Support PostgreSQL
+    uid: support_pg
+    type: postgres
+    access: proxy
+    url: db:5432
+    user: support
+    secureJsonData:
+      password: support_local
+    jsonData:
+      database: support_signal
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+

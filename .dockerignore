@@ -1,0 +1,13 @@
+.git
+.agents
+.codex
+.aws
+__pycache__
+*.pyc
+.venv
+*.pdf
+*.docx
+one-pager.html
+grafana
+scripts
+db

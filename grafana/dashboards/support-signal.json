@@ -1,0 +1,53 @@
+{
+  "uid": "support-signal",
+  "title": "Support Signal",
+  "tags": ["support", "mlops"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-7d", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "title": "Обработано обращений", "type": "stat",
+      "gridPos": {"h": 7, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "postgres", "uid": "support_pg"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT COUNT(*) AS processed FROM predictions WHERE status = 'done'"}],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}, "options": {"colorMode": "value", "graphMode": "area"}
+    },
+    {
+      "id": 2, "title": "Срочных обращений", "type": "stat",
+      "gridPos": {"h": 7, "w": 6, "x": 6, "y": 0},
+      "datasource": {"type": "postgres", "uid": "support_pg"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT COUNT(*) AS urgent FROM predictions WHERE priority = 'high'"}],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}, "options": {"colorMode": "value", "graphMode": "area"}
+    },
+    {
+      "id": 3, "title": "Среднее время инференса", "type": "stat",
+      "gridPos": {"h": 7, "w": 6, "x": 12, "y": 0},
+      "datasource": {"type": "postgres", "uid": "support_pg"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT ROUND(AVG(latency_ms)::numeric, 1) AS latency_ms FROM predictions WHERE status = 'done'"}],
+      "fieldConfig": {"defaults": {"unit": "ms"}, "overrides": []}, "options": {"colorMode": "value", "graphMode": "area"}
+    },
+    {
+      "id": 4, "title": "В очереди", "type": "stat",
+      "gridPos": {"h": 7, "w": 6, "x": 18, "y": 0},
+      "datasource": {"type": "postgres", "uid": "support_pg"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT COUNT(*) AS queued FROM predictions WHERE status = 'queued'"}],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}, "options": {"colorMode": "value", "graphMode": "area"}
+    },
+    {
+      "id": 5, "title": "Обращения по темам и срочности", "type": "timeseries",
+      "gridPos": {"h": 9, "w": 24, "x": 0, "y": 7},
+      "datasource": {"type": "postgres", "uid": "support_pg"},
+      "targets": [{"refId": "A", "format": "time_series", "rawQuery": true,
+        "rawSql": "SELECT day::timestamp AS time, category || ' / ' || priority AS metric, ticket_count AS value FROM daily_metrics WHERE $__timeFilter(day::timestamp) ORDER BY 1"}],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}}
+    }
+  ]
+}
