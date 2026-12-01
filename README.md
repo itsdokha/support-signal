@@ -39,16 +39,16 @@ docker-compose up
 
 | Компонент | Адрес | Назначение |
 | --- | --- | --- |
-| Streamlit | http://localhost:8501 | Отправка обращений, фильтры, история, графики |
-| FastAPI | http://localhost:8000/docs | OpenAPI и ручная проверка API |
-| Dagster | http://localhost:3000 | Расписание и запуски ETL |
-| Grafana | http://localhost:3001 | Мониторинг; вход `admin` / `admin_local` |
-| RabbitMQ | http://localhost:15672 | Очередь; вход `support` / `support_local` |
+| Streamlit | http://localhost:18501 | Отправка обращений, фильтры, история, графики |
+| FastAPI | http://localhost:18000/docs | OpenAPI и ручная проверка API |
+| Dagster | http://localhost:13000 | Расписание и запуски ETL |
+| Grafana | http://localhost:13001 | Мониторинг; вход `admin` / `admin_local` |
+| RabbitMQ | http://localhost:15673 | Очередь; вход `support` / `support_local` |
 
 Пример обращения через API:
 
 ```bash
-curl -X POST http://localhost:8000/tickets \
+curl -X POST http://localhost:18000/tickets \
   -H 'Content-Type: application/json' \
   -d '{"text":"Срочно, приложение падает у всех клиентов"}'
 ```
@@ -62,7 +62,7 @@ curl -X POST http://localhost:8000/tickets \
 ## Проверка и остановка
 
 ```bash
-curl http://localhost:8000/health
+curl http://localhost:18000/health
 docker-compose ps
 docker-compose logs -f worker dagster
 ```

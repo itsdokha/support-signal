@@ -6,7 +6,7 @@ import plotly.express as px
 import requests
 import streamlit as st
 
-API = os.environ.get('API_URL', 'http://localhost:8000')
+API = os.environ.get('API_URL', 'http://localhost:18000')
 st.set_page_config(page_title='Support Signal', page_icon='📨', layout='wide')
 st.title('Support Signal')
 st.caption('Сортировка обращений поддержки по теме и срочности')

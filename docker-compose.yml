@@ -18,7 +18,7 @@ services:
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
     ports:
-      - "15672:15672"
+      - "15673:15672"
     environment:
       RABBITMQ_DEFAULT_USER: support
       RABBITMQ_DEFAULT_PASS: support_local
@@ -31,7 +31,7 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "18000:8000"
     environment: &app_env
       DATABASE_URL: postgresql://support:support_local@db:5432/support_signal
       AMQP_URL: amqp://support:support_local@rabbitmq:5672/%2F
@@ -62,7 +62,7 @@ services:
       context: .
       dockerfile: Dockerfile.ui
     ports:
-      - "8501:8501"
+      - "18501:8501"
     environment:
       API_URL: http://api:8000
     depends_on:
@@ -73,7 +73,7 @@ services:
       context: .
       dockerfile: Dockerfile.etl
     ports:
-      - "3000:3000"
+      - "13000:3000"
     environment:
       DATABASE_URL: postgresql://support:support_local@db:5432/support_signal
     volumes:
@@ -85,7 +85,7 @@ services:
   grafana:
     image: grafana/grafana:11.4.0
     ports:
-      - "3001:3000"
+      - "13001:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin_local

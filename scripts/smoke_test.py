@@ -5,7 +5,7 @@ import os
 import time
 from urllib.request import Request, urlopen
 
-base = os.environ.get('API_URL', 'http://localhost:8000')
+base = os.environ.get('API_URL', 'http://localhost:18000')
 
 
 def request(path, payload=None):

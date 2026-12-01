@@ -37,7 +37,7 @@ def train(path=MODEL_PATH):
     finally:
         if os.path.exists(temp_path):
             os.unlink(temp_path)
-    return {'samples': len(rows), 'categories': sorted(set(row['category'] for row in rows))}
+    return {'samples': len(rows), 'categories': sorted(set(row['category'].strip() for row in rows))}
 
 
 class Predictor:
